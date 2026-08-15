@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alexsandro de Sousa Barbosa | Desenvolvedor WEB</title>
+    <!-- Google Fonts & FontAwesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --accent: #38bdf8;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: var(--card-bg);
+            max-width: 700px;
+            width: 100%;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            border: 1px solid #334155;
+        }
+
+        .badge {
+            background: rgba(56, 189, 248, 0.1);
+            color: var(--accent);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        h2 {
+            font-size: 1.2rem;
+            color: var(--accent);
+            margin-bottom: 20px;
+            font-weight: 400;
+        }
+
+        p {
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .skills {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .skill-tag {
+            background: #0f172a;
+            color: var(--text-main);
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            border: 1px solid #334155;
+        }
+
+        /* Área Interativa Node.js */
+        .interactive-box {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px dashed var(--accent);
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 20px;
+        }
+
+        .interactive-box h3 {
+            font-size: 1rem;
+            margin-bottom: 10px;
+            color: var(--accent);
+        }
+
+        .counter {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #4ade80;
+        }
+
+        .social-links {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .social-links a {
+            color: var(--text-muted);
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--accent);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <span class="badge"><i class="fa-solid fa-code"></i> Seja Bem-vindo(a)!</span>
+        <h1>Alexsandro de Sousa Barbosa</h1>
+        <h2>Desenvolvedor WEB Full Stack</h2>
+        
+        <p>
+            Transformando ideias em experiências digitais, em projetos escaláveis.<br> 
+            Criando soluções modernas para a web e conectando o pessoas a um mundo de interações.
+        </p>
+
+        <div class="skills">
+            <span class="skill-tag">HTML5 / CSS3</span>
+            <span class="skill-tag">JavaScript (ES6+)</span>
+            <span class="skill-tag">Node.js</span>
+            <span class="skill-tag">Express</span>
+            <span class="skill-tag">Git & GitHub</span>
+        </div>
+
+        <!-- Bloco Interativo Node.js / Socket.io -->
+        <div class="interactive-box">
+            <h3><i class="fa-solid fa-bolt"></i> Painel Interativo via Node.js</h3>
+            <p style="margin-bottom: 10px; font-size: 0.9rem;">Pessoas navegando nesta página simultaneamente:</p>
+            <div id="contador" class="counter">Conectando...</div>
+        </div>
+
+        <div class="social-links">
+            <a href="https://github.com" target="_blank" title="GitHub"><i class="fa-brands fa-github"></i></a>
+            <a href="https://linkedin.com" target="_blank" title="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+            <a href="mailto:contato@email.com" title="E-mail"><i class="fa-solid fa-envelope"></i></a>
+        </div>
+    </div>
+
+    <!-- Script do Socket.io para interatividade em tempo real -->
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        const socket = io();
+        const contadorElemento = document.getElementById('contador');
+
+        socket.on('atualizar-visitantes', (quantidade) => {
+            contadorElemento.textContent = `${quantidade} usuário(s) online agora`;
+        });
+    </script>
+</body>
+</html>
